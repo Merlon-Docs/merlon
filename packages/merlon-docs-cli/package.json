@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@merlon-docs/merlon-docs-core": "workspace:*",
-    "cac": "^7.1.0"
+    "cac": "^7.1.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
