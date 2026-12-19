@@ -13,8 +13,9 @@ overrides:
   source-map-js: 1.2.2
   # GHSA-7p8r-x3mc-p8w7 + IDN canonicalization: patched >=3.1.6.
   # GHSA-qw65-cvwx-89v3 (<3.1.7) and GHSA-58mr-gqgx-xq4g (=3.1.6): patched >=3.1.7.
+  # GHSA-w74x-v6f9-j3xg and GHSA-wjr9-j795-jxcr (>=3.0.0 <3.1.9): patched >=3.1.9.
   # Pin the patched 3.x line (a bare range can float to vulnerable 4.1.0).
-  fast-uri: 3.1.8
+  fast-uri: 3.1.9
   # GHSA-rgw5-rvv9-x895 (<5.0.9), GHSA-6j4f-fj2g-mc7p (<5.0.10) and
   # GHSA-qhr7-859c-m2p7 (<5.0.11): patched >=5.0.11.
   brace-expansion@<5.0.12: 5.0.12
@@ -34,7 +35,8 @@ overrides:
   # merlon-docs-site → mermaid → dompurify (dev-only docs site).
   # GHSA-v2wj-7wpq-c8vv / GHSA-h7mw-gpvr-xq4m / GHSA-crv5-9vww-q3g8: patched >=3.4.0.
   # GHSA-cg2g-xh64-v4q7 (>=3.4.4 <=3.4.16) + GHSA-mrv2-3pqr-j5jr (<=3.4.16): patched >=3.4.17.
-  dompurify: ^3.4.17
+  # GHSA-hrxw-jjj6-2g2j (<3.5.0): patched >=3.5.0.
+  dompurify: ^3.5.0
   # @changesets/cli → launch-editor → shell-quote (dev-only release tooling).
   # GHSA-pqg4-j6r4-53mv: command injection in quote(), patched >=1.11.0.
   shell-quote@<1.12.0: 1.12.0
@@ -43,7 +45,13 @@ overrides:
   launch-editor@<2.14.2: 2.14.2
   # vitest → @vitest/mocker → vite, and astro → vite (dev-only test and site tooling).
   # GHSA-587h-7wmj-h5pm (launch-editor, bundled >=8.3.0 <=8.3.2): patched >=8.3.3.
-  vite@>=8.3.0 <8.3.3: 8.3.5
+  # GHSA-p4f5-76q4-ffq7 and GHSA-333x-w4r6-6crp (>=8.3.0 <8.3.7, the latter critical):
+  # patched >=8.3.7.
+  vite@>=8.3.0 <8.3.7: 8.3.7
+  # eslint and other tooling → cross-spawn (dev-only lint and test chains).
+  # GHSA-ghv9-86vm-4v8m and GHSA-m6qr-m48x-3xhh (<7.1.0) and GHSA-w3gc-668g-rf8f
+  # (<7.1.1): patched >=7.1.1; pin the latest patched 7.x.
+  cross-spawn@>=7.0.0 <7.1.2: 7.1.2
   # markdownlint-cli2 → markdown-it (dev-only lint of this repo's Markdown).
   # GHSA-r7fv-28h4-cvq7 (<15.0.2) + GHSA-gfr2-rv44-r23c (<15.0.3): patched >=15.0.3.
   markdown-it@>=15.0.0 <15.0.3: 15.0.3
