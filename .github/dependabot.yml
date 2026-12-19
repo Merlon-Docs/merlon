@@ -29,3 +29,8 @@ updates:
       - dependencies
     cooldown:
       default-days: 7
+    groups:
+      # codeql-action steps must all run the same version, so bump them in one PR.
+      codeql-action:
+        patterns:
+          - 'github/codeql-action/*'
