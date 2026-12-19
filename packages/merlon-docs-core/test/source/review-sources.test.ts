@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mkdirSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { readSources } from '../../src/source/read.js';
 import { formatReviewReport, reviewSourceDocs } from '../../src/validate/review.js';
@@ -58,8 +58,13 @@ describe('readSources and reviewSourceDocs', () => {
       ],
     });
     expect(docs.map((d) => d.path)).toEqual([join(root, 'process/changes.rst')]);
+    // readSources reports symlink targets through realpathSync, which resolves
+    // the /var -> /private/var symlink of the macOS temp dir.
     expect(symlinks).toEqual([
-      { path: join(root, 'Changes'), target: join(root, 'process/changes.rst') },
+      {
+        path: join(root, 'Changes'),
+        target: realpathSync(join(root, 'process/changes.rst')),
+      },
     ]);
     expect(reviewSourceDocs({ docs, docsRoot: root }).findings).toEqual([]);
   });
