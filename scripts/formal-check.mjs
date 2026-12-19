@@ -24,6 +24,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluateModel, parseCommandList } from './lib/alloy-receipt.mjs';
+import { fetchWithRetry } from './lib/fetch-with-retry.mjs';
 
 const ALLOY_VERSION = '6.2.0';
 const ALLOY_SHA256 = '6037cbeee0e8423c1c468447ed10f5fcf2f2743a2ffc39cb1c81f2905c0fdb9d';
@@ -43,7 +44,11 @@ async function ensureJar() {
   if (existsSync(jar) && sha256(jar) === ALLOY_SHA256) return;
   mkdirSync(dirname(jar), { recursive: true });
   console.log(`formal-check: downloading Alloy ${ALLOY_VERSION}`);
-  const res = await globalThis.fetch(ALLOY_URL);
+  // Maven Central 429s shared CI egress in bursts; retry so one reply cannot redden a PR.
+  const res = await fetchWithRetry(ALLOY_URL, {
+    onRetry: (attempt, delayMs, reason) =>
+      console.log(`formal-check: ${reason}, retrying (attempt ${attempt}) in ${delayMs}ms`),
+  });
   if (!res.ok) throw new Error(`Alloy download failed: ${res.status} ${ALLOY_URL}`);
   const bytes = Buffer.from(await res.arrayBuffer());
   const got = createHash('sha256').update(bytes).digest('hex');
