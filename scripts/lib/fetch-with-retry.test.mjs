@@ -114,7 +114,7 @@ describe('fetchWithRetry', () => {
       () => fetchWithRetry(URL, { fetchImpl: impl, sleep: async (ms) => void waits.push(ms) }),
       (err) => {
         assert.match(err.message, /after 5 attempts/);
-        assert.match(err.message, new RegExp(URL.slice(0, 40)));
+        assert.ok(err.message.includes(URL.slice(0, 40)));
         assert.match(err.message, /HTTP 429/);
         return true;
       },
